@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Keyboard shortcuts no longer override native paste, copy and undo in text fields, so Mermaid syntax can be pasted into the import dialog
 - Clicking inside the import dialog opened from the settings menu no longer closes it before importing
+- The command palette no longer covers the import dialog it opens
+- Escape closes the import dialog and the command palette
 - Mermaid import accepts the `graph` keyword and the `TB` direction
 
 ## [0.1.0] - 2026-03-08
