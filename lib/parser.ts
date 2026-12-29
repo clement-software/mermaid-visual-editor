@@ -10,7 +10,7 @@ import type {
   NodeShape,
   Theme,
 } from './store'
-import { applyDagreLayout } from './layout'
+import { applyDagreLayout } from './layout.ts'
 
 // ─── Public result type ───────────────────────────────────────────────────────
 
@@ -348,9 +348,9 @@ export function parseMermaidFlowchart(syntax: string): ParseResult {
       }
 
       // ── Flowchart header
-      const headerMatch = line.match(/^flowchart\s+(TD|LR|BT|RL)/)
+      const headerMatch = line.match(/^(?:flowchart|graph)\s+(TD|TB|LR|BT|RL)/)
       if (headerMatch) {
-        direction = headerMatch[1] as Direction
+        direction = headerMatch[1] === 'TB' ? 'TD' : headerMatch[1] as Direction
         foundHeader = true
         continue
       }
@@ -440,7 +440,7 @@ export function parseMermaidFlowchart(syntax: string): ParseResult {
     }
 
     if (!foundHeader) {
-      return { ...empty, error: 'No valid flowchart header found. Start with "flowchart TD" (or LR/BT/RL).' }
+      return { ...empty, error: 'No valid flowchart header found. Start with "flowchart TD" or "graph TD" (or TB/LR/BT/RL).' }
     }
 
     if (nodesMap.size === 0) {
