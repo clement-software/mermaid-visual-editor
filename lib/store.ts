@@ -89,6 +89,8 @@ interface FlowState {
   look: Look;
   curveStyle: CurveStyle;
   hiddenLayers: string[];
+  /** Nodes held over the inspector, and the layer under the pointer */
+  layerDrag: { x: number; y: number; label: string; layer: string | null } | null;
   past: Snapshot[];
   future: Snapshot[];
 
@@ -218,6 +220,7 @@ export const useFlowStore = create<FlowState>((set, get) => {
     look: "classic",
     curveStyle: "basis",
     hiddenLayers: [],
+    layerDrag: null,
     past: [],
     future: [],
     clipboard: null,

@@ -15,6 +15,7 @@ import { visibleGraph } from '@/lib/layers'
 import { FlowNode } from './NodeTypes/FlowNode'
 import { FlowEdge } from './EdgeTypes/FlowEdge'
 import { EdgeLabelPositions } from './EdgeTypes/EdgeLabelPositions'
+import { useLayerDrop } from './useLayerDrop'
 
 const nodeTypes = { flowNode: FlowNode }
 const edgeTypes = { flowEdge: FlowEdge }
@@ -25,7 +26,7 @@ interface CanvasInnerProps {
 
 function CanvasInner({ onOpenPalette }: CanvasInnerProps) {
   const {
-    nodes, edges, hiddenLayers,
+    nodes, edges, hiddenLayers, layerDrag,
     onNodesChange, onEdgesChange, onConnect,
     addNode, addNodeAtPosition,
     undo, redo, duplicateSelected, copySelected, pasteClipboard,
@@ -33,6 +34,7 @@ function CanvasInner({ onOpenPalette }: CanvasInnerProps) {
     drawingShape, setDrawingShape,
   } = useFlowStore()
   const { screenToFlowPosition } = useReactFlow()
+  const { onNodeDragStart, onNodeDrag, dropOnLayer } = useLayerDrop()
   const visible = useMemo(() => visibleGraph(nodes, edges, hiddenLayers), [nodes, edges, hiddenLayers])
 
   // ── Draw-mode state ─────────────────────────────────────────────────────────
@@ -277,7 +279,12 @@ function CanvasInner({ onOpenPalette }: CanvasInnerProps) {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
-          onNodeDragStop={handleNodeDragStop}
+          onNodeDragStart={onNodeDragStart}
+          onNodeDrag={onNodeDrag}
+          onNodeDragStop={(event, node, dragged) => {
+            if (!dropOnLayer(event, node, dragged)) handleNodeDragStop(event, node)
+          }}
+          autoPanOnNodeDrag={!layerDrag}
           fitView
           deleteKeyCode={['Backspace', 'Delete']}
           panOnDrag={drawingShape ? false : [1, 2]}
