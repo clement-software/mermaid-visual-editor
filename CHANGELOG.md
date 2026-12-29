@@ -8,8 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Layers: put nodes in one or more layers and show or hide them from the inspector; Mermaid and SVG exports only contain what is visible, the JSON file keeps everything
-- Drag nodes from the canvas onto a layer of the inspector to add them to it, without moving them in the diagram
+- Views: put nodes in one or more views and show or hide them from the inspector; Mermaid and SVG exports only contain what is visible, the JSON file keeps everything
+- Drag nodes from the canvas onto a view of the inspector to add them to it, without moving them in the diagram
+- Delete a view while keeping its nodes, which all become visible
 - Drag an edge label along its line to reposition it (saved in the JSON file; Mermaid syntax has no label position)
 - Edge labels slide along their line to avoid covering nodes and other labels
 
